@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% block title %}Register | GIIPP{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+    <section class="page-heading">
+        <div>
+            <h1>Create your GIIPP account</h1>
+            <p>Master’s candidates and industry partners register here. Your account type decides which portal you see after you log in.</p>
+        </div>
+    </section>
+
+    <form method="post" novalidate id="register-form">
+        {% csrf_token %}
+
+        {% if form.errors %}
+        <div class="form-alert">Please correct the highlighted fields below.</div>
+        {% endif %}
+
+        <div class="panel section">
+            <div class="section-heading"><h2>1. I am registering as</h2></div>
+            <div class="role-choice">
+                {% for radio in form.role %}
+                <label class="role-card" for="{{ radio.id_for_label }}">
+                    {{ radio.tag }}
+                    <span class="role-card-body">
+                        {% if radio.data.value == 'candidate' %}
+                        <strong>Master’s candidate</strong>
+                        <small>Postgraduate student seeking an internship placement.</small>
+                        {% else %}
+                        <strong>Industry partner (host)</strong>
+                        <small>Organisation or professional offering internships.</small>
+                        {% endif %}
+                    </span>
+                </label>
+                {% endfor %}
+            </div>
+            {% for error in form.role.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+
+        <div class="panel section role-section" data-role="candidate" hidden>
+            <div class="section-heading"><h2>2. Candidate details</h2></div>
+            <div class="field-row">
+                {% include 'accounts/_field.html' with field=form.full_name required=True %}
+                {% include 'accounts/_field.html' with field=form.university required=True %}
+            </div>
+            {% include 'accounts/_field.html' with field=form.programme required=True %}
+            {% include 'accounts/_field.html' with field=form.skills %}
+            <p class="muted-text">Your status will start as <strong>Seeking Internship Placement</strong>. You can upload your CV and set profile visibility after registering.</p>
+        </div>
+
+        <div class="panel section role-section" data-role="partner" hidden>
+            <div class="section-heading"><h2>2. Organisation details</h2></div>
+            <div class="field-row">
+                {% include 'accounts/_field.html' with field=form.company_name required=True %}
+                {% include 'accounts/_field.html' with field=form.organisation_type select=True %}
+            </div>
+            <div class="field-row">
+                {% include 'accounts/_field.html' with field=form.contact_person required=True %}
+                {% include 'accounts/_field.html' with field=form.job_title %}
+            </div>
+            <div class="field-row">
+                {% include 'accounts/_field.html' with field=form.industry %}
+                {% include 'accounts/_field.html' with field=form.phone %}
+            </div>
+            {% include 'accounts/_field.html' with field=form.website %}
+        </div>
+
+        <div class="panel section">
+            <div class="section-heading"><h2>3. Account security</h2></div>
+            {% include 'accounts/_field.html' with field=form.email required=True %}
+            <div class="field-row">
+                {% include 'accounts/_field.html' with field=form.password1 required=True %}
+                {% include 'accounts/_field.html' with field=form.password2 required=True %}
+            </div>
+            <p class="muted-text">Use at least 10 characters. Avoid common passwords and passwords that are only numbers. Passwords are stored encrypted.</p>
+
+            <label class="checkbox-option terms-option">
+                {{ form.accept_terms }}
+                <span>{{ form.accept_terms.label }}</span>
+            </label>
+            {% for error in form.accept_terms.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+
+        <div class="form-actions">
+            <span class="muted-text">Already registered? <a class="link" href="{% url 'accounts:login' %}">Log in</a></span>
+            <button type="submit" class="btn btn-primary">Create account</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    var radios = document.querySelectorAll('input[name="role"]');
+    var sections = document.querySelectorAll('.role-section');
+    function update() {
+        var chosen = document.querySelector('input[name="role"]:checked');
+        var role = chosen ? chosen.value : null;
+        sections.forEach(function (sec) {
+            var active = sec.dataset.role === role;
+            sec.hidden = !active;
+            sec.querySelectorAll('[data-role-required]').forEach(function (el) {
+                el.required = active && el.dataset.roleRequired === role;
+            });
+        });
+    }
+    radios.forEach(function (r) { r.addEventListener('change', update); });
+    update();
+})();
+</script>
+{% endblock %}

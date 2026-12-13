@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}GIIPP{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="portal-header">
+        <a href="{% url 'home' %}" class="portal-identity">
+            <span class="portal-mark">G</span>
+            <span class="portal-name">
+                <strong>GIIPP</strong>
+                <small>Graduate Internship and Industry Partnership Portal</small>
+            </span>
+        </a>
+        {% block header_actions %}
+        <div class="access-actions">
+            {% if user.is_authenticated %}
+            <a href="{{ user.home_url }}" class="btn btn-outline">Go to my portal</a>
+            <form method="post" action="{% url 'accounts:logout' %}" class="logout-form">{% csrf_token %}<button type="submit" class="btn btn-primary">Log out</button></form>
+            {% else %}
+            <a href="{% url 'accounts:login' %}" class="btn btn-outline">Log in</a>
+            <a href="{% url 'accounts:register' %}" class="btn btn-primary">Register</a>
+            {% endif %}
+        </div>
+        {% endblock %}
+    </header>
+
+    <nav class="role-nav">
+        {% block nav %}
+        <a href="{% url 'home' %}" class="nav-item {% block nav_home %}{% endblock %}">Home</a>
+        <a href="#" class="nav-item">Graduate talent</a>
+        <a href="#" class="nav-item">About the portal</a>
+        <span class="role-label">University–industry collaboration</span>
+        {% endblock %}
+    </nav>
+
+    <main class="page-content">
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}<li class="message {{ message.tags }}">{{ message }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="portal-footer">
+        <span>GIIPP · Graduate internship portal</span>
+        <span class="footer-links">
+            <a href="#">Privacy &amp; data protection</a>
+            <span class="divider">|</span>
+            <a href="#">Contact administrator</a>
+        </span>
+    </footer>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

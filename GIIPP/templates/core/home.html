@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Home | GIIPP{% endblock %}
+{% block nav_home %}active{% endblock %}
+
+{% block content %}
+<section class="intro">
+    <div class="intro-text">
+        <p class="eyebrow">GRADUATE INTERNSHIPS</p>
+        <h1>Connecting master’s candidates<br>with industry partners</h1>
+        <p class="intro-lead">Explore graduate skills, arrange interviews and manage internship placements through one university–industry portal.</p>
+        <div class="button-row">
+            <a href="{% url 'accounts:register' %}?role=candidate" class="btn btn-primary">Register as a candidate</a>
+            <a href="{% url 'accounts:register' %}?role=partner" class="btn btn-outline">Register as an industry partner</a>        </div>
+    </div>
+    <div class="process-card">
+        <h2>How the portal works</h2>
+        <div class="process-step"><span class="badge">1</span><p>Candidates create a profile and CV</p></div>
+        <div class="process-step"><span class="badge">2</span><p>Partners review talent and interview</p></div>
+        <div class="process-step"><span class="badge">3</span><p>Accept an offer and generate an MOU</p></div>
+    </div>
+</section>
+
+<section class="showcase">
+    <div class="showcase-heading">
+        <div>
+            <h2>Meet our graduate talent</h2>
+            <p>Discover master’s candidates currently seeking an internship placement.</p>
+        </div>
+        <a href="#" class="btn btn-outline">View all candidates</a>
+    </div>
+
+    <form class="talent-filters" method="get">
+        <div class="form-field">
+            <label for="q">Search graduates</label>
+            <input type="text" id="q" name="q" placeholder="Name, expertise or skill">
+        </div>
+        <div class="form-field">
+            <label for="area">Area of expertise</label>
+            <div class="select-wrap">
+                <select id="area" name="area">
+                    <option value="">All areas</option>
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    <div class="candidate-grid">
+        <article class="candidate-card">
+            <div class="candidate-identity">
+                <span class="avatar"><img src="{% static 'images/user-round.svg' %}" alt=""></span>
+                <div>
+                    <h3>Aisha Rahman</h3>
+                    <p>MSc Data Science</p>
+                </div>
+            </div>
+            <p class="candidate-email">aisha.rahman@example.edu</p>
+            <div class="candidate-skills">
+                <strong>Data analytics &amp; machine learning</strong>
+                <span>Python · SQL · Power BI</span>
+            </div>
+            <span class="badge">Seeking Internship Placement</span>
+            <a href="#" class="btn btn-outline">View candidate profile</a>
+        </article>
+
+        <article class="candidate-card">
+            <div class="candidate-identity">
+                <span class="avatar"><img src="{% static 'images/user-round.svg' %}" alt=""></span>
+                <div>
+                    <h3>Daniel Tan</h3>
+                    <p>MSc Software Engineering</p>
+                </div>
+            </div>
+            <p class="candidate-email">daniel.tan@example.edu</p>
+            <div class="candidate-skills">
+                <strong>Web development &amp; software testing</strong>
+                <span>Java · React · Git</span>
+            </div>
+            <span class="badge">Seeking Internship Placement</span>
+            <a href="#" class="btn btn-outline">View candidate profile</a>
+        </article>
+
+        <article class="candidate-card">
+            <div class="candidate-identity">
+                <span class="avatar"><img src="{% static 'images/user-round.svg' %}" alt=""></span>
+                <div>
+                    <h3>Priya Nair</h3>
+                    <p>MSc Business Analytics</p>
+                </div>
+            </div>
+            <p class="candidate-email">priya.nair@example.edu</p>
+            <div class="candidate-skills">
+                <strong>Business intelligence &amp; research</strong>
+                <span>Excel · SQL · Tableau</span>
+            </div>
+            <span class="badge">Seeking Internship Placement</span>
+            <a href="#" class="btn btn-outline">View candidate profile</a>
+        </article>
+    </div>
+</section>
+
+<section class="info-bar">
+    <div>
+        <h3>Profiles shared by candidates</h3>
+        <p>Only candidates who enable public visibility appear here. Register as an industry partner to arrange interviews and manage offers.</p>
+    </div>
+    <a href="#" class="btn btn-outline">About GIIPP</a>
+</section>
+{% endblock %}

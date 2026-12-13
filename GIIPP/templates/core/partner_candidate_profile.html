@@ -1,0 +1,110 @@
+{% extends 'base_partner.html' %}
+{% load static %}
+{% block title %}Candidate profile | GIIPP{% endblock %}
+{% block nav_search %}active{% endblock %}
+
+{% block content %}
+<a href="{% url 'partner_candidate_search' %}" class="link back-link">← Back to candidate search</a>
+
+<section class="panel profile-header">
+    <span class="avatar avatar-xl"><img src="{% static 'images/user-round-xl.svg' %}" alt=""></span>
+    <div class="profile-identity">
+        <h1>Aisha Rahman</h1>
+        <p class="identity-line">MSc Data Science · Universiti Teknologi Malaysia</p>
+        <p class="identity-email">aisha.rahman@example.edu</p>
+        <span class="badge">Seeking Internship Placement</span>
+    </div>
+    <div class="recruitment-actions">
+        <a href="#" class="btn btn-primary">Invite to interview</a>
+        <a href="#" class="btn btn-outline">Create internship offer</a>
+    </div>
+</section>
+
+<div class="editor-layout">
+    <div class="editor-main">
+        <div class="panel section">
+            <div class="section-heading"><h2>About the candidate</h2></div>
+            <p class="body-lg">Master’s candidate interested in using data to solve practical business problems. Experienced in Python, SQL and building analytical dashboards through academic projects. Seeking an internship in data analytics or machine learning.</p>
+            <div class="tag-row">
+                <span class="badge">Data analytics</span>
+                <span class="badge">Machine learning</span>
+                <span class="badge">Business intelligence</span>
+            </div>
+        </div>
+
+        <div class="panel section">
+            <div class="section-heading"><h2>Education</h2></div>
+            <div class="record">
+                <p class="record-title">MSc Data Science</p>
+                <p class="record-line">Universiti Teknologi Malaysia · 2025–2027 (expected)</p>
+                <p class="record-muted">Relevant modules: Applied Statistics, Machine Learning, Data Management</p>
+            </div>
+            <hr class="divider-line">
+            <div class="record">
+                <p class="record-title">BSc Computer Science</p>
+                <p class="record-line">Universiti Teknologi Malaysia · 2021–2025</p>
+            </div>
+        </div>
+
+        <div class="panel section">
+            <div class="section-heading"><h2>Projects &amp; experience</h2></div>
+            <div class="record record-project">
+                <p class="record-title">Retail sales dashboard · Academic project</p>
+                <p class="record-muted">February–May 2026</p>
+                <p class="record-line">Cleaned sales data with Python and SQL, then built a Power BI dashboard to compare monthly performance and product trends.</p>
+            </div>
+            <hr class="divider-line">
+            <div class="record record-project">
+                <p class="record-title">Student research assistant</p>
+                <p class="record-muted">June–September 2026 · University research group</p>
+                <p class="record-line">Prepared survey datasets, documented data quality checks and supported basic statistical analysis.</p>
+            </div>
+        </div>
+    </div>
+
+    <aside class="editor-side">
+        <div class="panel section">
+            <div class="section-heading"><h2>Internship preferences</h2></div>
+            <div class="detail">
+                <span class="detail-label">Available from</span>
+                <span class="detail-value">1 December 2026</span>
+            </div>
+            <div class="detail">
+                <span class="detail-label">Duration</span>
+                <span class="detail-value">6 months</span>
+            </div>
+            <div class="detail">
+                <span class="detail-label">Preferred location</span>
+                <span class="detail-value">Kuala Lumpur / Hybrid</span>
+            </div>
+        </div>
+
+        <div class="panel section">
+            <div class="section-heading"><h2>Skills</h2></div>
+            <div class="tag-row">
+                <span class="badge badge-neutral">Python</span>
+                <span class="badge badge-neutral">SQL</span>
+                <span class="badge badge-neutral">Power BI</span>
+                <span class="badge badge-neutral">pandas</span>
+                <span class="badge badge-neutral">Statistics</span>
+            </div>
+            <p class="note">Skills are provided by the candidate.</p>
+        </div>
+
+        <div class="panel section">
+            <div class="section-heading"><h2>Curriculum vitae</h2></div>
+            <p class="record-line">Aisha_Rahman_CV.pdf</p>
+            <p class="note">248 KB · Updated 8 Nov 2026</p>
+            <div class="doc-actions">
+                <a href="#" class="btn btn-outline">View CV</a>
+                <a href="#" class="btn btn-outline">Download</a>
+            </div>
+        </div>
+
+        <div class="notice">
+            <img src="{% static 'images/info.svg' %}" alt="" width="18" height="18">
+            <p>Shared for internship assessment. Use candidate information only for authorised placement activities.</p>
+        </div>
+    </aside>
+</div>
+{% endblock %}

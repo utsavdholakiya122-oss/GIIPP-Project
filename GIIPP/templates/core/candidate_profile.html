@@ -1,0 +1,151 @@
+{% extends 'base_candidate.html' %}
+{% load static %}
+{% block title %}My profile &amp; CV | GIIPP{% endblock %}
+{% block nav_profile %}active{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <h1>My profile &amp; CV</h1>
+        <p>Keep your details up to date so industry partners can understand your experience.</p>
+    </div>
+    <button type="submit" form="profile-form" class="btn btn-primary">Save changes</button>
+</section>
+
+<form id="profile-form" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="editor-layout">
+        <div class="editor-main">
+            <div class="panel section">
+                <div class="section-heading"><h2>Personal &amp; academic details</h2></div>
+
+                <div class="photo-row">
+                    <span class="avatar avatar-lg"><img src="{% static 'images/user-round-lg.svg' %}" alt=""></span>
+                    <div class="photo-guidance">
+                        <strong>Professional profile photo</strong>
+                        <span>JPG or PNG, up to 2 MB. A neutral placeholder is shown until uploaded.</span>
+                    </div>
+                    <label class="btn btn-outline file-btn">
+                        Upload photo
+                        <input type="file" name="photo" accept="image/png, image/jpeg">
+                    </label>
+                </div>
+
+                <div class="field-row">
+                    <div class="form-field">
+                        <label for="full_name">Full name *</label>
+                        <input type="text" id="full_name" name="full_name" value="Aisha Rahman" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="email">Email address *</label>
+                        <input type="email" id="email" name="email" value="aisha.rahman@example.edu" required>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="form-field">
+                        <label for="programme">Programme *</label>
+                        <input type="text" id="programme" name="programme" value="MSc Data Science" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="university">University *</label>
+                        <input type="text" id="university" name="university" value="Universiti Teknologi Malaysia" required>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="form-field">
+                        <label for="available_from">Available from</label>
+                        <input type="date" id="available_from" name="available_from" value="2026-12-01">
+                    </div>
+                    <div class="form-field">
+                        <label for="duration">Preferred duration</label>
+                        <div class="select-wrap">
+                            <select id="duration" name="duration">
+                                <option>3 months</option>
+                                <option selected>6 months</option>
+                                <option>9 months</option>
+                                <option>12 months</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel section">
+                <div class="section-heading"><h2>Professional profile</h2></div>
+
+                <div class="form-field">
+                    <label for="about">About me</label>
+                    <textarea id="about" name="about" rows="4">Master’s candidate interested in using data to solve practical business problems. Experienced in Python, SQL and building analytical dashboards through academic projects.</textarea>
+                </div>
+
+                <div class="field-row">
+                    <div class="form-field">
+                        <label for="expertise">Areas of expertise *</label>
+                        <input type="text" id="expertise" name="expertise" value="Data analytics, Machine learning" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="skills">Skills *</label>
+                        <input type="text" id="skills" name="skills" value="Python, SQL, Power BI, pandas" required>
+                    </div>
+                </div>
+                <p class="note">Separate each area and skill with a comma.</p>
+            </div>
+
+            <div class="form-actions">
+                <p class="note">* Required fields · Last saved 8 Nov 2026, 15:40</p>
+                <div class="save-controls">
+                    <a href="{% url 'candidate_dashboard' %}" class="btn btn-outline">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Save changes</button>
+                </div>
+            </div>
+        </div>
+
+        <aside class="editor-side">
+            <div class="panel section">
+                <div class="section-heading"><h2>My CV</h2></div>
+                <p class="cv-name">Aisha_Rahman_CV.pdf</p>
+                <p class="note">PDF · 248 KB · Uploaded 8 Nov 2026</p>
+                <div class="cv-actions">
+                    <a href="#" class="btn btn-outline btn-sm">View CV</a>
+                    <label class="btn btn-outline btn-sm file-btn">
+                        Replace
+                        <input type="file" name="cv" accept="application/pdf">
+                    </label>
+                </div>
+                <hr class="divider-line">
+                <p class="body-text">Don’t have a CV? Create one using your profile details.</p>
+                <a href="#" class="btn btn-outline">Create standardised CV</a>
+                <p class="note">Upload PDF files only, up to 5 MB.</p>
+            </div>
+
+            <div class="panel section">
+                <div class="section-heading"><h2>Profile visibility</h2></div>
+                <label class="checkbox-option">
+                    <input type="checkbox" name="show_in_showcase" checked>
+                    <span>Show my profile in the public talent showcase</span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" name="allow_partners" checked>
+                    <span>Allow registered industry partners to view my profile and CV</span>
+                </label>
+                <hr class="divider-line">
+                <p class="note">Your public profile includes your name, email, photo, expertise and skills. Your CV is available to registered industry partners only.</p>
+                <a href="#" class="link">Preview public profile</a>
+            </div>
+
+            <div class="panel section">
+                <div class="section-heading"><h2>Placement status</h2></div>
+                <span class="badge">Seeking Internship Placement</span>
+                <p class="note">This is the default candidate status. Accepting an internship offer changes it automatically to Internship in Progress.</p>
+            </div>
+
+            <div class="notice">
+                <img src="{% static 'images/info.svg' %}" alt="" width="18" height="18">
+                <p>Access to candidate details depends on your visibility settings and the user’s role.</p>
+            </div>
+        </aside>
+    </div>
+</form>
+{% endblock %}

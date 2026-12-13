@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block header_actions %}
+<div class="account-controls">
+    <div class="notifications">
+        <img src="{% static 'images/bell.svg' %}" alt="Notifications" width="19" height="19">
+        <span class="badge">2</span>
+    </div>
+    <span class="avatar avatar-sm"><img src="{% static 'images/user-round-sm.svg' %}" alt=""></span>
+    <span class="account-name">{{ user.partner_profile.contact_person }} · {{ user.partner_profile.company_name }}</span>
+    <form method="post" action="{% url 'accounts:logout' %}" class="logout-form">{% csrf_token %}<button type="submit" class="account-logout">Log out</button></form></div>
+{% endblock %}
+
+{% block nav %}
+<a href="{% url 'partner_candidate_search' %}" class="nav-item {% block nav_search %}{% endblock %}">Candidate search</a>
+<a href="#" class="nav-item">Interviews</a>
+<a href="#" class="nav-item">Internship offers</a>
+<a href="#" class="nav-item">Organisation profile</a>
+<span class="role-label">Industry Partner (Host)</span>
+{% endblock %}

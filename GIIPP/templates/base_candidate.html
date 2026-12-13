@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block header_actions %}
+<div class="account-controls">
+    <div class="notifications">
+        <img src="{% static 'images/bell.svg' %}" alt="Notifications" width="19" height="19">
+        <span class="badge">2</span>
+    </div>
+    <span class="avatar avatar-sm"><img src="{% static 'images/user-round-lg.svg' %}" alt=""></span>
+    <span class="account-name">{{ user.candidate_profile.full_name }}</span>
+    <form method="post" action="{% url 'accounts:logout' %}" class="logout-form">{% csrf_token %}<button type="submit" class="account-logout">Log out</button></form>
+</div>
+{% endblock %}
+
+{% block nav %}
+<a href="{% url 'candidate_dashboard' %}" class="nav-item {% block nav_dashboard %}{% endblock %}">Dashboard</a>
+<a href="{% url 'candidate_profile' %}" class="nav-item {% block nav_profile %}{% endblock %}">My profile &amp; CV</a>
+<a href="#" class="nav-item">Interviews</a>
+<a href="#" class="nav-item">Internship &amp; MOU</a>
+<span class="role-label">Master’s Candidate</span>
+{% endblock %}

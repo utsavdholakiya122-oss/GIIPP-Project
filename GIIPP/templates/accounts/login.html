@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Log in | GIIPP{% endblock %}
+
+{% block content %}
+<div class="auth-wrap narrow">
+    <section class="page-heading">
+        <div>
+            <h1>Log in to GIIPP</h1>
+            <p>Master’s candidates and industry partners use the same login. You will be taken to your own portal.</p>
+        </div>
+    </section>
+
+    <form method="post" class="panel section" novalidate>
+        {% csrf_token %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+
+        {% if form.non_field_errors %}
+        <div class="form-alert">{% for error in form.non_field_errors %}{{ error }}{% endfor %}</div>
+        {% endif %}
+
+        {% include 'accounts/_field.html' with field=form.username %}
+        {% include 'accounts/_field.html' with field=form.password %}
+
+        <button type="submit" class="btn btn-primary auth-submit">Log in</button>
+        <p class="muted-text auth-switch">New to GIIPP? <a class="link" href="{% url 'accounts:register' %}">Create an account</a></p>
+    </form>
+</div>
+{% endblock %}

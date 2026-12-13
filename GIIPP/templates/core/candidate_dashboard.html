@@ -1,0 +1,111 @@
+{% extends 'base_candidate.html' %}
+{% load static %}
+{% block title %}Dashboard | GIIPP{% endblock %}
+{% block nav_dashboard %}active{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <h1>Welcome, Aisha</h1>
+        <p>Your internship overview · Monday, 9 November 2026</p>
+    </div>
+    <a href="#" class="btn btn-primary">Edit my profile</a>
+</section>
+
+<section class="summary-row">
+    <div class="panel profile-summary">
+        <span class="avatar avatar-lg"><img src="{% static 'images/user-round-lg.svg' %}" alt=""></span>
+        <div class="profile-info">
+            <h2>Aisha Rahman</h2>
+            <p>MSc Data Science · Available from 1 December 2026</p>
+            <span class="badge">Seeking Internship Placement</span>
+        </div>
+    </div>
+    <div class="panel metric">
+        <p class="metric-label">Interview invitations</p>
+        <p class="metric-value">2</p>
+        <p class="metric-note">1 awaiting your response</p>
+    </div>
+    <div class="panel metric">
+        <p class="metric-label">Internship offers</p>
+        <p class="metric-value">0</p>
+        <p class="metric-note">No offers received yet</p>
+    </div>
+</section>
+
+<section class="dashboard-columns">
+    <div class="dashboard-main">
+        <div class="panel section">
+            <div class="section-heading">
+                <h2>Your interviews</h2>
+                <a href="#" class="link">View all interviews</a>
+            </div>
+            <div class="records-table">
+                <div class="table-row table-head">
+                    <span>Industry partner</span>
+                    <span>Date &amp; time</span>
+                    <span>Status</span>
+                    <span>Action</span>
+                </div>
+                <div class="table-row">
+                    <span>Nexa Analytics<br>Data Analyst Intern</span>
+                    <span>11 Nov 2026<br>10:00–10:30</span>
+                    <span><span class="badge badge-success">Confirmed</span></span>
+                    <span><a href="#" class="link">View details</a></span>
+                </div>
+                <div class="table-row">
+                    <span>GreenGrid Solutions<br>Research Intern</span>
+                    <span>13 Nov 2026<br>14:00–14:30</span>
+                    <span><span class="badge badge-warning">Invited</span></span>
+                    <span><a href="#" class="btn btn-outline btn-sm">Respond</a></span>
+                </div>
+            </div>
+            <p class="note">All interview times are shown in Malaysia Time (MYT, UTC+8).</p>
+        </div>
+
+        <div class="panel section">
+            <div class="section-heading">
+                <h2>Recent notifications</h2>
+                <a href="#" class="link">View all</a>
+            </div>
+            <div class="notification">
+                <p class="notification-title">GreenGrid Solutions invited you to an interview</p>
+                <p class="notification-text">Research Intern · Reply to confirm your availability.</p>
+                <p class="notification-meta">Today, 09:15 · In-platform and email notification sent</p>
+            </div>
+            <hr class="divider-line">
+            <div class="notification">
+                <p class="notification-title">Interview confirmed with Nexa Analytics</p>
+                <p class="notification-text">Your online interview is scheduled for 11 November at 10:00.</p>
+                <p class="notification-meta">8 Nov 2026, 16:30 · In-platform and email notification sent</p>
+            </div>
+        </div>
+    </div>
+
+    <aside class="dashboard-side">
+        <div class="panel section">
+            <div class="section-heading"><h2>Profile checklist</h2></div>
+            <div class="completion">
+                <span>Profile completeness</span>
+                <strong>80%</strong>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width: 80%;"></div></div>
+            <ul class="checklist">
+                <li>✓ Personal and academic details</li>
+                <li>✓ Areas of expertise and skills</li>
+                <li>✓ CV uploaded</li>
+                <li>○ Upload a profile photo</li>
+            </ul>
+            <a href="#" class="btn btn-outline">Complete my profile</a>
+        </div>
+
+        <div class="panel section">
+            <div class="section-heading"><h2>Visibility &amp; placement</h2></div>
+            <span class="badge badge-success">Public profile enabled</span>
+            <p class="muted-text">Your profile appears in the homepage talent showcase and industry partner searches.</p>
+            <p class="body-text">When you accept an offer, your status changes to Internship in Progress.</p>
+            <a href="#" class="link">Manage visibility settings</a>
+        </div>
+    </aside>
+</section>
+{% endblock %}
